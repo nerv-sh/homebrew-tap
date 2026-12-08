@@ -1,7 +1,7 @@
 class Nerv < Formula
   desc "Inline shell completion for macOS + zsh — Fig port, no Electron, no AI"
   homepage "https://nerv.sh"
-  version "0.1.59"
+  version "0.1.60"
   license "Apache-2.0"
 
   depends_on :macos
@@ -9,7 +9,7 @@ class Nerv < Formula
 
   on_macos do
     url "https://github.com/nerv-sh/nerv/releases/download/v#{version}/nerv-#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "878fcb009e1bfa7cd724e4011d843bd7cfa5b3119d38df3d8e6ca371b294db2f"
+    sha256 "6c6cdab2e0628b0e7fac7cd414944b05ab404ee2fcde1e59b57561735d257a33"
   end
 
   def install
@@ -39,7 +39,10 @@ class Nerv < Formula
 
   service do
     run [opt_bin/"nervd"]
-    keep_alive true
+    # Restart only after a crash. nervd exits 0 when another nervd
+    # (the one a shell started) already serves the socket, and after
+    # `nerv stop` — restarting then would fail every ten seconds.
+    keep_alive successful_exit: false
     log_path var/"log/nerv/nervd.log"
     error_log_path var/"log/nerv/nervd.log"
   end
