@@ -1,7 +1,7 @@
 class Nerv < Formula
   desc "Inline shell completion for macOS + zsh — Fig port, no Electron, no AI"
   homepage "https://nerv.sh"
-  version "0.1.61"
+  version "0.1.62"
   license "Apache-2.0"
 
   depends_on :macos
@@ -9,7 +9,7 @@ class Nerv < Formula
 
   on_macos do
     url "https://github.com/nerv-sh/nerv/releases/download/v#{version}/nerv-#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "08b4fc8fae8df45f1b942954b117231067a8956bf67401e8e3874188129ce5c2"
+    sha256 "13c70b17c65e9a9e1b69cc751f1ee0dd7a0e0bf9afbecdada6d2c8a12e12bead"
   end
 
   def install
